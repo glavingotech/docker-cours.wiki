@@ -1,5 +1,3 @@
-Conteneuriser une application
-
 Pour conteneuriser une application avec Docker, il faut :
 
 1. Créer un Dockerfile à la racine du projet. Il décrit les instructions nécessaires pour construire l'image Docker de l'application.
