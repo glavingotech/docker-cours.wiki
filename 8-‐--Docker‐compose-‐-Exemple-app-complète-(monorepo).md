@@ -21,6 +21,53 @@ mon-projet/
 
 Chaque application possède son propre Dockerfile, tandis que le fichier `docker-compose.yaml` se trouve à la racine du projet.
 
+### 1. Dockerfile du frontend
+Fichier frontend/Dockerfile :
+
+```
+FROM node:22
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+```
+
+- `FROM` : utilise une image contenant Node.js.
+- `WORKDIR` : définit le répertoire de travail.
+- `COPY` : copie les fichiers du projet dans l'image.
+- `RUN` : installe les dépendances.
+- `EXPOSE` : documente le port utilisé par le serveur de développement.
+- `CMD` : démarre Vite en mode développement.
+Le paramètre `--host 0.0.0.0` permet au serveur de développement d'être accessible depuis l'extérieur du conteneur.
+
+### 2. Dockerfile de l'API
+Fichier api/Dockerfile :
+
+```
+FROM node:22
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 3332
+
+CMD ["npm", "run", "start"]
+```
+Ce Dockerfile suit la même logique que celui du frontend, mais démarre l'API avec le script start défini dans son `package.json`.
+
 ## 2. Configurer les services
 
 Voici un exemple complet de fichier `docker-compose.yaml` utilisant un frontend React, une API Node.js et une base MongoDB.
